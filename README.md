@@ -32,12 +32,14 @@ Below folders will be created:
 
 ### Reproducibility Instructions
 1. Clone the repository
-    - navigate to the project folder 
-2. Build Docker image using the provided Dockerfile
+    - navigate to the project folder
+2. Open docker in terminal
+    - `open -a Docker`
+4. Build Docker image using the provided Dockerfile
     - `chmod +x ./start.sh`
     - `./start.sh`
-3. Go to http://localhost:8787/. Login using 'rstudio' Username and provided password.
-4. Run scripts in terminal using Makefile 
+5. Go to http://localhost:8787/. Login using 'rstudio' Username and provided password.
+6. Run scripts in terminal using Makefile 
     - `cd work`
     - `make all` : to produce all results
     - `make out/FinalReport.html` : to produce final report
