@@ -68,5 +68,6 @@ out/figure2.png out/figure3a.png \
 out/figure3b.png  \
 out/figure3c.png \
 out/figure4.png \
+out/linear_regresion.html \
 code/FinalReport.Rmd
 	Rscript -e "rmarkdown::render('code/FinalReport.Rmd', output_dir = 'out')"
