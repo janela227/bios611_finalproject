@@ -31,6 +31,7 @@ Below folders will be created:
 
 
 ### Reproducibility Instructions
+0. Open terminal
 1. Clone the repository
     - `git clone https://github.com/janela227/bios611_finalproject.git`
     - navigate to the project folder
