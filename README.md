@@ -34,7 +34,7 @@ Below folders will be created:
 0. Open terminal
 1. Clone the repository
     - `git clone https://github.com/janela227/bios611_finalproject.git`
-    - navigate to the project folder
+    - `cd bios611_finalproject`: navigate to the project folder
 3. Run docker 
     - `open -a Docker`
 4. Build Docker image using the provided Dockerfile
