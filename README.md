@@ -2,7 +2,7 @@
 
 This repository contains final project for BIOS 611. 
 
-# Reproducibility of the Rice Diet Study
+# Rice Diet Study
 
 ## Project Overview
 
