@@ -32,8 +32,9 @@ Below folders will be created:
 
 ### Reproducibility Instructions
 1. Clone the repository
+    - `git clone https://github.com/janela227/bios611_finalproject.git`
     - navigate to the project folder
-2. Open docker in terminal
+3. Run docker 
     - `open -a Docker`
 4. Build Docker image using the provided Dockerfile
     - `chmod +x ./start.sh`
