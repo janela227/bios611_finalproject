@@ -1,4 +1,6 @@
 source("code/utils.R")
+ensure_directory("derived_data")
+ensure_directory("out")
 
 df_plot2_summary <- read_csv("derived_data/plot_data.csv")
 

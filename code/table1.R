@@ -1,4 +1,6 @@
 source("code/utils.R")
+ensure_directory("derived_data")
+ensure_directory("out")
 
 df <- read_csv("derived_data/mh_clean.csv")
 

@@ -1,4 +1,6 @@
 source("code/utils.R")
+ensure_directory("derived_data")
+ensure_directory("out")
 
 mh0 <- mh <- read_csv("source_data/deidentified_mh.csv")
 ucl0 <- ucl <- read_csv("source_data/ucl_mh.csv") 
@@ -146,6 +148,7 @@ cp2 <- cutpointr(data = df[complete.cases(df[, c("ucl.perc.ch", "resp1")]),],
                  method = maximize_metric, metric = youden)
 summary(cp2) # 88% reduction
 summary(df$ucl.baseline*0.12) # using Q3 (42 )as the optimal cut-point
+saveRDS(cp2, file = "derived_data/optimal_cutpoint.rds")
 
 # ucl compliance
 new <- mh1 %>% 
@@ -179,5 +182,4 @@ new <- mh %>%
 df$meds.4weeks.yn <- ifelse(df$record_id %in% new$record_id, "Y", "N")
 
 # save
-ensure_directory("derived_data")
 write.csv(df, "derived_data/mh_clean.csv", row.names = FALSE)

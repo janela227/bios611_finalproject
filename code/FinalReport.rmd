@@ -1,0 +1,150 @@
+---
+title: "Treating Malignant Hypertension With the Low-Sodium, Low-Protein, and Low-Fat Rice Diet"
+format: html
+editor: visual
+---
+
+##### Sanoff, Scott L et al. “Treating Malignant Hypertension With the Low-Sodium, Low-Protein, and Low-Fat Rice Diet.” *Hypertension (Dallas, Tex. : 1979)* vol. 83,1 (2026): 26-36. [doi:10.1161/HYPERTENSIONAHA.125.25073](https://www.ahajournals.org/doi/10.1161/HYPERTENSIONAHA.125.25073)
+
+##### Data available in the Duke Research Data Repository. <https://doi.org/10.7924/R4G167T53>
+
+## Project Objective
+
+This project aims to reproduce selected figures and statistical analyses from the original publication investigating the effects of the Rice Diet on patients with malignant hypertension. The objective is to reproduce figures 2-4 and statistical analyses from the original publication and establish a reproducible data analysis workflow. 
+
+## Background
+
+The Rice Diet (RD) was developed in the early 1940s by Dr. Walter Kempner at Duke University as a dietary treatment for severe hypertension before the advent of antihypertensive drugs.
+
+This restricted diet contained \<5 g/d of fat, ≈20 gm/d of protein, \<200 mg/d of sodium, and \<150 mg/d of chloride. Nominal daily energy intake of ≈2000 Kcal was tailored to meet individual patient weight targets. Fluid intake was limited to 0.7 to 1 L/d of fruit and fruit juices to avoid water intoxication from the low solute content of the diet. The diet was supplemented with iron, vitamins A and D, thiamine, riboflavin, and niacinamide. The RD comprised ≈250 to 350 g of dry rice daily, boiled or steamed in water or fruit juice. All fruit juices and fruits except tomato and vegetable juices, nuts, dates, avocados, and canned or dried fruit or fruit derivatives containing anything other than white sugar or dextrose were allowed.
+
+## Study objective
+
+This study is a retrospective analysis of a curated cohort of patients with malignant hypertension (MH) who participated in the Rice Diet (RD) Program at Duke University. The primary objectives are to examine longitudinal trends in blood pressure (BP) during the first four weeks of the RD and identify factors, including dietary adherence, associated with BP reduction.
+
+## Study Definitions and
+
+-   **Day 0:** The day on which the patient started the rice diet.
+-   **Malignant hypertension (MH) cohort:** Patients are included if they had at least one systolic blood pressure (SBP) measurement ≥170 mmHg between day −7 and day 6, inclusive and with hypertensive retinopathy (hemorrhage and/or papilledema)
+-   **Baseline:** Defined as the average of available measurements from day −7 through day 1, inclusive for blood pressure, urine chloride and nonprotein nitrogen. Day -2 to day 1 for weight and bmi.
+-   **Week:** Week1: 1 to 7, Week2: 8 to 14, Week3: 15 to 21, Week4: 22 to 28
+-   **Hypertensive retinopathy class:** Class III: Hemorrhage only. Class IV: Both hemorrhage and papilledema. Class V: Papilledema only
+-   **Responders/nonresponders to RD:** Responders are those who achieved \> 5% BP reduction from baseline to week 4. Nonresponders ≤ 5% BP reduction
+-   **BP:** blood pressure
+-   **DBP:** diastolic blood pressure
+-   **MH:** malignant hypertension
+-   **NPN:** nonprotein nitrogen
+-   **RD:** rice diet
+-   **SBP:** systolic blood pressure
+-   **UCl:** urinary chloride
+
+### Figure 1. Patient Flowchart
+
+![](/home/rstudio/work/source_data/images/patient_flowchart.png)
+
+------------------------------------------------------------------------
+
+### Figure 2. Number of patients first attending the Rice Diet Program per 3-year interval
+
+Figure 2 shows the number of patients with MH who attended RD program form the first time per 3-year interval. Number of participants peaked between 1945-1953 then drastically dropping from 1954.
+
+![](/home/rstudio/work/out/figure2.png)
+
+------------------------------------------------------------------------
+
+### Table 1. Rice Diet Malignant Hypertension Cohort Baseline Characteristics
+
+Class III: Hemorrhage only | Class IV: Hemorrhage and Papilledema | Class V: Papilledema only
+
+```{r tab1}
+#| echo: false
+#| warning: false
+#| results: asis
+
+htmltools::includeHTML("/home/rstudio/work/out/table1.html")
+```
+
+------------------------------------------------------------------------
+
+### Figure 3a. Patient's weekly BP from baseline to week 4 for the entire cohort
+
+![](/home/rstudio/work/out/figure3a.png)
+
+### Figure 3b. Patient's weekly BP from baseline to week 4 by MH classes
+
+![](/home/rstudio/work/out/figure3b.png)
+
+### Figure 3c. Patient's weekly urinary chloride from baseline to week 4 by MH classes
+
+![](/home/rstudio/work/out/figure3c.png)
+
+SBP and DBP fell continuously from entry to week 4 (Figure 3A). When the BP changes for each MH class were examined separately, BP reduction relative to baseline was consistent and similar across the 3 classes and was already apparent by week 1 (Figure 3B). In addition to BP, UCl declined continuously from baseline to week 4 across the MH classes, and the trend appears to track with the reduction of SBP/DBP (Figure 3C). The median weight for the cohort dropped 2.1 kg between baseline and week 4, but notably, >50% of patients were missing a recorded weight at week 1, and >60% were missing a recorded weight during week 4.
+
+------------------------------------------------------------------------
+
+### Weekly SBP changes grouped by urinary chloride indexed adherence
+
+Adherence is assigned as high when meeting UCl goal of ≤ 42mg/dL for 3 or 4 weeks during the first 4 weeks; moderate if at goal for 1 to 2 weeks; low if none of the 4 weeks at goal.
+
+###### How was ≤ 42mg/dL chosen?
+
+R package **cutpointr** is used to calculate the "optimal" cutpoint maximizing Youden metric. 
+
+(Youden- or J-Index = sensitivity + specificity -1).
+
+Optimal cutoff for percent change in urine chloride to distinguish between responders and non-responders is -88%.
+
+$Q_3(\text{Baseline UCl}) \times (1- 0.88) = 42$
+
+```{r cutpointr}
+#| echo: false
+#| warning: false
+#| message: false
+#| out-width: "100%"
+#| fig-width: 10
+#| fig-height: 6
+#| 
+library(cutpointr)
+
+# cp2 <- cutpointr(data = df[complete.cases(df[, c("ucl.perc.ch", "resp1")]),],
+#  x = ucl.perc.ch, class = resp1,
+#  method = maximize_metric, metric = youden)
+
+cp2 <- readRDS("/home/rstudio/work/derived_data/optimal_cutpoint.rds")
+
+# summary(cp2)
+plot(cp2)
+
+plot_metric(cp2)
+```
+
+Linear mixed-effects models are fitted for each adherence group with time as a continuous fixed effect and patient-specific random intercepts to account for repeated measurements within individuals. The regression coefficient (β) for time represents the estimated average change in SBP percentage points per week within each adherence group.
+
+![](/home/rstudio/work/out/figure4.png)
+
+Figure 4 shows further examination of the relationship between percent changes in SBP over 4 weeks for each RD adherence group. Those judged to have high diet adherence (ie, UCl at goal for 3 or 4 weeks) had the greatest reduction in SBP, up to an average of 5.11% reduction for each additional week in the program (β, −5.11 [95% CI, −5.37 to −4.85] for time variable). The SBP reduction was significant over time and similar between the moderate and low adherence groups (β, −3.81 versus −3.29), but the level of reduction was smaller than that in the high adherence group (β, −5.11).
+
+------------------------------------------------------------------------
+
+### Linear Regression
+
+Univariable and multivariable linear regression analyses performed to identify factors associated with changes in SBP and DBP following initiation of the Rice Diet. The outcomes were defined as the change in BP from baseline to week 4, with negative values indicating BP reduction. Baseline characteristics with a P \< 0.15 in the univariable analysis were selected for multivariable linear regression modeling. Variables meeting P \< 0.05 were considered significant.
+
+```{r linreg}
+#| echo: false
+#| warning: false
+#| results: asis
+
+htmltools::includeHTML("/home/rstudio/work/out/linear_regression.html")
+```
+
+### Discussion
+
+The RD offered people with MH a chance for improved BP control at a time when there were no effective, Food and Drug Administration–approved antihypertensive medications. This study describes the changes in BP for a large cohort of patients with MH, as well as patient-level factors predicting a BP response to the RD. The retrospective nature of this investigation and the concurrent nonsodium dietary restrictions (ie, fat and protein) limit precise conclusions, but the data do offer a rare opportunity to examine BP changes at levels of sodium intake well below current dietary recommendations of 1500 mg/d. 
+
+The RD offered patients with the dismal prognosis conferred by MH and no other viable therapeutic options an opportunity to lower their BP through a rigorous, albeit monotonous, dietary intervention requiring close medical supervision. The RD did effect a rapid reduction in BP, but because the RD restricted sodium, protein, and fat together, it is impossible to conclude with these data that its BP-lowering effects are due solely to sodium restriction. Nonetheless, these historical data suggest that patients with high BP may benefit from sodium restriction many times lower than current guidelines, particularly those whose BP elevation resists available pharmacological therapies.
+
+#### Notes on Reproducibility
+
+The analysis results presented in this report differ from results in the original publication due to limitations in data availability. For example, patient's age values are not available in the publicly accessible dataset; therefore, age groups are reported instead. Other differences in variable availability and analytical methods may also contribute to discrepancies between the reproduced and originally published results.
+

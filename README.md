@@ -1,12 +1,46 @@
 # BIOS 611 Final Project
 
-This repository contains my final project for BIOS 611. 
+This repository contains final project for BIOS 611. 
+
+# Reproducibility of the Rice Diet Study
 
 ## Project Overview
 
-The goal of this project is to reproduce tables and figures from : 
+This project aims to reproduce selected figures and statistical analyses from the original publication investigating the effects of the Rice Diet on patients with malignant hypertension. 
 
-**Sanoff SL, et al. [*Treating Malignant Hypertension With the Low-Sodium, Low-Protein, and Low-Fat Rice Diet.*]((https://pmc.ncbi.nlm.nih.gov/articles/PMC12711289/) ) Hypertension.**
+### Reference
 
-This project focuses on generating selected tables and figures from the published analysis using R.
+**Sanoff SL, et al. [*Treating Malignant Hypertension With the Low-Sodium, Low-Protein, and Low-Fat Rice Diet.*](https://pmc.ncbi.nlm.nih.gov/articles/PMC12711289/) Hypertension.**
 
+### Objectives
+- Reproduce figures 2-4 and statistical analyses from the original publication.
+- Establish a reproducible data analysis workflow. 
+
+### Data 
+The data that support the findings of this study are available in the Duke Research Data Repository at [https://research.repository.duke.edu/](https://research.repository.duke.edu/).
+
+### Repository Structure
+- source_data/: data files
+- code/: data cleaning and analysis scripts
+- Dockerfile: Reproducible computing environment
+- README.md: project documentation
+
+Below folders will be created: 
+- out/: generated final figures and analysis outputs
+- derived_data/: generated data and model outputs from data cleaning and analyses
+
+
+### Reproducibility Instructions
+1. Clone the repository
+    - navigate to the project folder 
+2. Build Docker image using the provided Dockerfile
+    - `chmod +x ./start.sh`
+    - `./start.sh`
+3. Go to http://localhost:8787/. Login using 'rstudio' Username and provided password.
+4. Run scripts in terminal using Makefile 
+    - `cd work`
+    - `make all` : to produce all results
+    - `make out/FinalReport.html` : to produce final report
+
+#### Note on Reproducibility:
+The analysis results presented in this report may differ from those in the original publication due to limitations in data availability. For example, age groups are reported instead of individual age values.
