@@ -41,7 +41,7 @@ Below folders will be created:
     - `chmod +x ./start.sh`
     - `./start.sh`
 5. Go to http://localhost:8787/. Login using 'rstudio' Username and provided password.
-6. Run scripts in terminal using Makefile 
+6. Go to terminal in Rstudio and generate results using Makefile 
     - `cd work`
     - `make all` : to produce all results
     - `make out/FinalReport.html` : to produce final report
