@@ -43,4 +43,5 @@ Below folders will be created:
     - `make out/FinalReport.html` : to produce final report
 
 #### Note on Reproducibility:
-The analysis results presented in this report may differ from those in the original publication due to limitations in data availability. For example, age groups are reported instead of individual age values.
+The analysis results presented in this report differ from results in the original publication due to limitations in data availability. For example, patient's age values are not available in the publicly accessible dataset; therefore, age groups are reported instead. Other differences in variable availability and analytical methods may also contribute to discrepancies between the reproduced and originally published results.
+
